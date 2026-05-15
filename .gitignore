@@ -1,0 +1,36 @@
+# Noir / Nargo
+circuits/target/
+circuits/Prover.toml
+
+# Rust / Cargo
+contracts/target/
+**/*.rs.bk
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Circuit artifacts (built locally by users)
+frontend/public/circuits/
+
+# Test fixtures (contain real proof data, not committed)
+contracts/tests/fixtures/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

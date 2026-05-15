@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg: #0a0d12;
+  --bg-card: #111520;
+  --bg-card-hover: #161c2e;
+  --border: #1e2a3a;
+  --border-glow: #2a4a7f;
+  --accent: #4b8bff;
+  --accent-dim: rgba(75, 139, 255, 0.15);
+  --accent-glow: rgba(75, 139, 255, 0.4);
+  --success: #00e5a0;
+  --success-dim: rgba(0, 229, 160, 0.12);
+  --error: #ff4b6b;
+  --error-dim: rgba(255, 75, 107, 0.12);
+  --warning: #ffb84b;
+  --text-primary: #e8edf5;
+  --text-secondary: #7a8fa6;
+  --text-muted: #3d5068;
+  --mono: "Space Mono", monospace;
+  --sans: "DM Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(75, 139, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0, 229, 160, 0.04) 0%, transparent 50%);
+}
+
+/* Scanline overlay for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::selection {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-glow);
+  border-radius: 2px;
+}
+
+code, pre {
+  font-family: var(--mono);
+}
